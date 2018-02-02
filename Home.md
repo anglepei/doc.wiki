@@ -13,11 +13,11 @@ janusgraph-0.2.0-hadoop2.zip
 解压
 
 三个都解压在/usr/install目录下：
-``
+```
 hbase-1.3.1-bin 
 apache-phoenix-4.13.0-HBase-1.3-bin
 janusgraph-0.2.0-hadoop2
-``
+```
 4.将phoenix下的一个jar包移到hbase的lib下面：
 cp apache-phoenix-4.13.0-HBase-1.3-bin/phoenix-4.13.0-HBase-1.3-server.jar hbase-1.3.1-bin /lib
 
