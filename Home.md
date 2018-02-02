@@ -348,7 +348,7 @@ writeBufferHighWaterMark: 65536
 ```graph: conf/gremlin-server/janusgraph-hbase.properties```
 这个文件就是你之前配置。
 
-* 可以启动gremlinServer服务了：
+* 启动gremlinServer服务：
 ```
 cd janusgraph-0.2.0-hadoop2
 nohup ./bin/gremlin-server.sh conf/gremlin-server/gremlin-server.yaml &
@@ -360,20 +360,20 @@ nohup ./bin/gremlin-server.sh conf/gremlin-server/gremlin-server.yaml &
 然后可以在程序里连接gremlinServer
 
 ### 5. janusgraph的命令行如何连接呢？
-``
+```
 cd janusgraph-0.2.0-hadoop2
 ./bin/gremlin.sh
-``
+```
 
 连接成功，命令行会输出：
 
-``
+```
 plugin activated: tinkerpop.hadoop
 plugin activated: tinkerpop.spark
 plugin activated: tinkerpop.tinkergraph
 gremlin> 
-``
-接下来，执行：
+```
+继续执行：
 
 ```
 gremlin> graph=JanusGraphFactory.open('/usr/install/janusgraph-0.2.0-hadoop2/conf/gremlin-server/janusgraph-hbase.properties')
