@@ -210,8 +210,8 @@ cd /hbase-1.3.1
 
 </beans>
 ```
-7.接下来介绍janusgraph的服务gremlinServer如何搭建：
-修改/janusgraph-0.2.0-hadoop2/conf/janusgraph-hbase.properties配置文件，长这样：
+### 4. janusgraph的gremlinServer服务搭建
+* 修改/janusgraph-0.2.0-hadoop2/conf/janusgraph-hbase.properties配置文件，长这样：
 
 ```
 # JanusGraph configuration sample: HBase
