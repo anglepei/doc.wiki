@@ -1,5 +1,5 @@
  # 一个单机版的janusgraph+hbase+phoenix搭建过程，主要是开发人员线下搭建，方便自测
-1. 下载与安装
+1. ## 下载与安装
 下载hbase
 hbase-1.3.1-bin.tar.gz
 解压
