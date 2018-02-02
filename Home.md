@@ -1,14 +1,14 @@
  一个单机版的janusgraph+hbase+phoenix搭建过程，主要是开发人员线下搭建，方便自测
 # 下载与安装
-1. 下载hbase
+## 下载hbase
 hbase-1.3.1-bin.tar.gz
 解压
 
-2.下载对应版本phenix
+## 下载对应版本phenix
 apache-phoenix-4.13.0-HBase-1.3-bin.tar.gz
 解压 
 
-3.下载对应版本janusgraph
+## 下载对应版本janusgraph
 janusgraph-0.2.0-hadoop2.zip
 解压
 
