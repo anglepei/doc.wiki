@@ -297,11 +297,12 @@ cache.db-cache-time = 180000
 cache.db-cache-size = 0.5
 ```
 这个文件里面需要添加
-``gremlin.graph=org.janusgraph.core.JanusGraphFactory``
-还有下面这行如何不添加，默认janusgraph的表名就是janusgraph:
+```gremlin.graph=org.janusgraph.core.JanusGraphFactory```
+还有下面这行如果不添加，默认janusgraph的表名就是janusgraph:
+```
 storage.hbase.table=janusgraph3
 ```
-然后将这个文件拷贝到janusgraph-0.2.0-hadoop2/conf/gremlin-server目录下，并修改次目录下的gremlin-server.yaml文件，长这样：
+接着将这个文件拷贝到``janusgraph-0.2.0-hadoop2/conf/gremlin-server``目录下，并修改此目录下的gremlin-server.yaml文件，长这样：
 ```
 host: 0.0.0.0
 port: 8183
@@ -343,11 +344,11 @@ resultIterationBatchSize: 64
 writeBufferLowWaterMark: 32768
 writeBufferHighWaterMark: 65536
 ```
-主要是这行  `
-``graph: conf/gremlin-server/janusgraph-hbase.properties``
+主要是这行  
+```graph: conf/gremlin-server/janusgraph-hbase.properties```
 这个文件就是你之前配置。
 
-接下来可以启动gremlinServer服务了：
+* 可以启动gremlinServer服务了：
 ```
 cd janusgraph-0.2.0-hadoop2
 nohup ./bin/gremlin-server.sh conf/gremlin-server/gremlin-server.yaml &
@@ -358,7 +359,7 @@ nohup ./bin/gremlin-server.sh conf/gremlin-server/gremlin-server.yaml &
 ```
 然后可以在程序里连接gremlinServer
 
-8.janusgraph的命令行如何连接呢？
+### 5. janusgraph的命令行如何连接呢？
 ``
 cd janusgraph-0.2.0-hadoop2
 ./bin/gremlin.sh
