@@ -24,7 +24,7 @@ cp apache-phoenix-4.13.0-HBase-1.3-bin/phoenix-4.13.0-HBase-1.3-server.jar hbase
 因为hbase启动要有一个zk,在/hbase-1.3.1/conf/hbase-env.sh中，打开这个文件，找到export HBASE_MANAGES_ZK=true，这行，并把注释去掉，代表启用hbase自带zk。
 
 接着修改/hbase-1.3.1/conf/hbase-site.xml文件，长这样：
-
+```
 <?xml version="1.0"?>
 <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
 <configuration>
@@ -44,18 +44,22 @@ cp apache-phoenix-4.13.0-HBase-1.3-bin/phoenix-4.13.0-HBase-1.3-server.jar hbase
         <value>org.apache.hadoop.hbase.regionserver.wal.IndexedWALEditCodec</value>
     </property>
 </configuration>
-
+```
 启动hbase:
+```
 cd /hbase-1.3.1
 ./bin/start-hbase.sh
+```
 
 6.hbase起来了，可以连接下phoenix看看，phoenix命令行连接
 
  首先phoenix建表，并导入数据，可以通过这种方式：
-
+```
  cd apache-phoenix-4.13.0-HBase-1.3-bin
  ./bin/psql.py localhost:2181 examples/WEB_STAT.sql examples/WEB_STAT.csv 
+```
  执行成功，提示；
+```
  no rows upserted
  Time: 1.621 sec(s)
 
@@ -81,15 +85,20 @@ cd /hbase-1.3.1
  EU,Salesforce.com,Reports,2013-01-02 14:32:01,125,131,42
  NA,Apple.com,Login,2013-01-01 01:01:01,35,22,40
  ...
+```
  这里examples下的WEB_STAT.sql WEB_STAT.csv都是phoenix自带的实例，这样数据表建好，数据也导入了，可以通过phoenix连接来查询：
- 
+ ```
  ./bin/sqlline.py
+```
  连接成功，提示：
+```
  226/226 (100%) Done
  Done
  sqlline version 1.2.0
- 0: jdbc:phoenix:localhost:2181:/hbase> 
+ 0: jdbc:phoenix:localhost:2181:/hbase>
+``` 
  查询：
+```
  0: jdbc:phoenix:localhost:2181:/hbase> select * from web_stat;
  +-------+-----------------+------------+--------------------------+-------+-------+-----------------+
  | HOST  |     DOMAIN      |  FEATURE   |           DATE           | CORE  |  DB   | ACTIVE_VISITOR  |
@@ -99,17 +108,19 @@ cd /hbase-1.3.1
  | EU    | Google.com      | Analytics  | 2013-01-13 08:06:01.000  | 25    | 2     | 6               |
  | EU    | Google.com      | Search     | 2013-01-09 01:01:01.000  | 395   | 922   | 190             |
  ....
- 
+ ```
  也可以在命令行直接插入语句：
+```
  0: jdbc:phoenix:localhost:2181:/hbase> upsert into 
  WEB_STAT(HOST,DOMAIN,FEATURE,DATE,USAGE.CORE,USAGE.DB,STATS.ACTIVE_VISITOR) values('NA','Salesforce.com','Dashboard','2013-
  01-11 01:01:01',335,32,30);
  1 row affected (0.083 seconds)
- 
+ ```
  这里phoenix命令行操作介绍完了。
  
  phoenix在程序中的如何连接呢？
  其实跟mysql差不多，长这样：
+```
  <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -189,11 +200,11 @@ cd /hbase-1.3.1
     </bean>
 
 </beans>
-
+```
 7.接下来介绍janusgraph的服务gremlinServer如何搭建：
 修改/janusgraph-0.2.0-hadoop2/conf/janusgraph-hbase.properties配置文件，长这样：
 
-
+```
 # JanusGraph configuration sample: HBase
 #
 # This file connects to HBase using a Zookeeper quorum
@@ -280,9 +291,9 @@ cache.db-cache-size = 0.5
 gremlin.graph=org.janusgraph.core.JanusGraphFactory
 还有下面这行如何不添加，默认janusgraph的表名就是janusgraph:
 storage.hbase.table=janusgraph3
-
+```
 然后将这个文件拷贝到janusgraph-0.2.0-hadoop2/conf/gremlin-server目录下，并修改次目录下的gremlin-server.yaml文件，长这样：
-
+```
 host: 0.0.0.0
 port: 8183
 scriptEvaluationTimeout: 30000
@@ -322,13 +333,16 @@ maxAccumulationBufferComponents: 1024
 resultIterationBatchSize: 64
 writeBufferLowWaterMark: 32768
 writeBufferHighWaterMark: 65536
-
-主要是这行  graph: conf/gremlin-server/janusgraph-hbase.properties，这个文件就是你之前配置。
+```
+主要是这行  `graph: conf/gremlin-server/janusgraph-hbase.properties`，这个文件就是你之前配置。
 
 接下来可以启动gremlinServer服务了：
+```
 cd janusgraph-0.2.0-hadoop2
 nohup ./bin/gremlin-server.sh conf/gremlin-server/gremlin-server.yaml &
+```
 这个会把启动日志打印到nohup.out文件中，启动成功，最后一行日志长这样：
+```
 7533 [gremlin-server-boss-1] INFO  org.apache.tinkerpop.gremlin.server.GremlinServer  - Channel started at port 8182.
-
+```
 然后可以再程序里连接gremlinServer,
