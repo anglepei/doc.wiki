@@ -190,4 +190,143 @@ cd /hbase-1.3.1
 
 </beans>
 
+7.接下来介绍janusgraph的服务gremlinServer如何搭建：
+修改/janusgraph-0.2.0-hadoop2/conf/janusgraph-hbase.properties配置文件，长这样：
 
+
+# JanusGraph configuration sample: HBase
+#
+# This file connects to HBase using a Zookeeper quorum
+# (storage.hostname) consisting solely of localhost.  Zookeeper and
+# the HBase services must already be running and available before
+# starting JanusGraph with this file.
+
+gremlin.graph=org.janusgraph.core.JanusGraphFactory
+
+# The primary persistence provider used by JanusGraph.  This is required. 
+# It should be set one of JanusGraph's built-in shorthand names for its
+# standard storage backends (shorthands: berkeleyje, cassandrathrift,
+# cassandra, astyanax, embeddedcassandra, cql, hbase, inmemory) or to the
+# full package and classname of a custom/third-party StoreManager
+# implementation.
+#
+# Default:    (no default value)
+# Data Type:  String
+# Mutability: LOCAL
+storage.backend=hbase
+storage.hbase.table=janusgraph3
+# The hostname or comma-separated list of hostnames of storage backend
+# servers.  This is only applicable to some storage backends, such as
+# cassandra and hbase.
+#
+# Default:    127.0.0.1
+# Data Type:  class java.lang.String[]
+# Mutability: LOCAL
+storage.hostname=127.0.0.1
+
+# Whether to enable JanusGraph's database-level cache, which is shared
+# across all transactions. Enabling this option speeds up traversals by
+# holding hot graph elements in memory, but also increases the likelihood
+# of reading stale data.  Disabling it forces each transaction to
+# independently fetch graph elements from storage before reading/writing
+# them.
+#
+# Default:    false
+# Data Type:  Boolean
+# Mutability: MASKABLE
+cache.db-cache = true
+
+# How long, in milliseconds, database-level cache will keep entries after
+# flushing them.  This option is only useful on distributed storage
+# backends that are capable of acknowledging writes without necessarily
+# making them immediately visible.
+#
+# Default:    50
+# Data Type:  Integer
+# Mutability: GLOBAL_OFFLINE
+#
+# Settings with mutability GLOBAL_OFFLINE are centrally managed in
+# JanusGraph's storage backend.  After starting the database for the first
+# time, this file's copy of this setting is ignored.  Use JanusGraph's
+# Management System to read or modify this value after bootstrapping.
+cache.db-cache-clean-wait = 20
+
+# Default expiration time, in milliseconds, for entries in the
+# database-level cache. Entries are evicted when they reach this age even
+# if the cache has room to spare. Set to 0 to disable expiration (cache
+# entries live forever or until memory pressure triggers eviction when set
+# to 0).
+#
+# Default:    10000
+# Data Type:  Long
+# Mutability: GLOBAL_OFFLINE
+#
+# Settings with mutability GLOBAL_OFFLINE are centrally managed in
+# JanusGraph's storage backend.  After starting the database for the first
+# time, this file's copy of this setting is ignored.  Use JanusGraph's
+# Management System to read or modify this value after bootstrapping.
+cache.db-cache-time = 180000
+
+# Size of JanusGraph's database level cache.  Values between 0 and 1 are
+# interpreted as a percentage of VM heap, while larger values are
+# interpreted as an absolute size in bytes.
+#
+# Default:    0.3
+# Data Type:  Double
+# Mutability: MASKABLE
+cache.db-cache-size = 0.5
+
+这个文件里面需要添加
+gremlin.graph=org.janusgraph.core.JanusGraphFactory
+还有下面这行如何不添加，默认janusgraph的表名就是janusgraph:
+storage.hbase.table=janusgraph3
+
+然后将这个文件拷贝到janusgraph-0.2.0-hadoop2/conf/gremlin-server目录下，并修改次目录下的gremlin-server.yaml文件，长这样：
+
+host: 0.0.0.0
+port: 8183
+scriptEvaluationTimeout: 30000
+channelizer: org.apache.tinkerpop.gremlin.server.channel.WebSocketChannelizer
+graphs: {
+  graph: conf/gremlin-server/janusgraph-hbase.properties
+}
+plugins:
+  - janusgraph.imports
+scriptEngines: {
+  gremlin-groovy: {
+    imports: [java.lang.Math],
+    staticImports: [java.lang.Math.PI],
+    scripts: [scripts/empty-sample.groovy]}}
+serializers:
+  - { className: org.apache.tinkerpop.gremlin.driver.ser.GryoMessageSerializerV1d0, config: { ioRegistries: [org.janusgraph.graphdb.tinkerpop.JanusGraphIoRegistry] }}
+  - { className: org.apache.tinkerpop.gremlin.driver.ser.GryoLiteMessageSerializerV1d0, config: {ioRegistries: [org.janusgraph.graphdb.tinkerpop.JanusGraphIoRegistry] }}
+  - { className: org.apache.tinkerpop.gremlin.driver.ser.GryoMessageSerializerV1d0, config: { serializeResultToString: true }}
+  - { className: org.apache.tinkerpop.gremlin.driver.ser.GraphSONMessageSerializerGremlinV1d0, config: { ioRegistries: [org.janusgraph.graphdb.tinkerpop.JanusGraphIoRegistryV1d0] }}
+  - { className: org.apache.tinkerpop.gremlin.driver.ser.GraphSONMessageSerializerGremlinV2d0, config: { ioRegistries: [org.janusgraph.graphdb.tinkerpop.JanusGraphIoRegistry] }}
+  - { className: org.apache.tinkerpop.gremlin.driver.ser.GraphSONMessageSerializerV1d0, config: { ioRegistries: [org.janusgraph.graphdb.tinkerpop.JanusGraphIoRegistryV1d0] }}
+processors:
+  - { className: org.apache.tinkerpop.gremlin.server.op.session.SessionOpProcessor, config: { sessionTimeout: 28800000 }}
+  - { className: org.apache.tinkerpop.gremlin.server.op.traversal.TraversalOpProcessor, config: { cacheExpirationTime: 600000, cacheMaxSize: 1000 }}
+metrics: {
+  consoleReporter: {enabled: true, interval: 180000},
+  csvReporter: {enabled: true, interval: 180000, fileName: /tmp/gremlin-server-metrics.csv},
+  jmxReporter: {enabled: true},
+  slf4jReporter: {enabled: true, interval: 180000},
+  gangliaReporter: {enabled: false, interval: 180000, addressingMode: MULTICAST},
+  graphiteReporter: {enabled: false, interval: 180000}}
+maxInitialLineLength: 4096
+maxHeaderSize: 8192
+maxChunkSize: 8192
+maxContentLength: 65536
+maxAccumulationBufferComponents: 1024
+resultIterationBatchSize: 64
+writeBufferLowWaterMark: 32768
+writeBufferHighWaterMark: 65536
+
+主要是这行  graph: conf/gremlin-server/janusgraph-hbase.properties，这个文件就是你之前配置。
+
+接下来可以启动gremlinServer服务了：
+cd janusgraph-0.2.0-hadoop2
+nohup ./bin/gremlin-server.sh conf/gremlin-server/gremlin-server.yaml &
+这个会把启动日志打印到nohup.out文件中，启动成功，最后一行日志长这样：
+7533 [gremlin-server-boss-1] INFO  org.apache.tinkerpop.gremlin.server.GremlinServer  - Channel started at port 8182.
