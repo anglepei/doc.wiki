@@ -60,9 +60,9 @@ cd /hbase-1.3.1
 ./bin/start-hbase.sh
 ```
 
-6.hbase起来了，可以连接下phoenix看看，phoenix命令行连接
-
- 首先phoenix建表，并导入数据，可以通过这种方式：
+### 3. phoenix连接
+ hbase服务启动以后，就可以连接phoenix了。
+ * phoenix建表，并导入数据，可以通过这种方式：
 ```
  cd apache-phoenix-4.13.0-HBase-1.3-bin
  ./bin/psql.py localhost:2181 examples/WEB_STAT.sql examples/WEB_STAT.csv 
@@ -118,7 +118,7 @@ cd /hbase-1.3.1
  | EU    | Google.com      | Search     | 2013-01-09 01:01:01.000  | 395   | 922   | 190             |
  ....
  ```
- 也可以在命令行直接插入语句：
+ 也可以在命令行直接插入数据：
 ```
  0: jdbc:phoenix:localhost:2181:/hbase> upsert into 
  WEB_STAT(HOST,DOMAIN,FEATURE,DATE,USAGE.CORE,USAGE.DB,STATS.ACTIVE_VISITOR) values('NA','Salesforce.com','Dashboard','2013-
@@ -127,8 +127,8 @@ cd /hbase-1.3.1
  ```
  这里phoenix命令行操作介绍完了。
  
- phoenix在程序中的如何连接呢？
- 其实跟mysql差不多，长这样：
+ * phoenix在程序中的如何连接呢？
+ 跟mysql差不多，长这样：
 ```
  <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
