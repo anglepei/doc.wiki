@@ -343,7 +343,9 @@ resultIterationBatchSize: 64
 writeBufferLowWaterMark: 32768
 writeBufferHighWaterMark: 65536
 ```
-主要是这行  `graph: conf/gremlin-server/janusgraph-hbase.properties`，这个文件就是你之前配置。
+主要是这行  `
+``graph: conf/gremlin-server/janusgraph-hbase.properties``
+这个文件就是你之前配置。
 
 接下来可以启动gremlinServer服务了：
 ```
