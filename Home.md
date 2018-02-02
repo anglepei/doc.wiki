@@ -345,7 +345,9 @@ writeBufferLowWaterMark: 32768
 writeBufferHighWaterMark: 65536
 ```
 主要是这行  
-```graph: conf/gremlin-server/janusgraph-hbase.properties```
+```
+graph: conf/gremlin-server/janusgraph-hbase.properties
+```
 这个文件就是你之前配置。
 
 * 启动gremlinServer服务：
