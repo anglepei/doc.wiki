@@ -28,21 +28,21 @@ cp apache-phoenix-4.13.0-HBase-1.3-bin/phoenix-4.13.0-HBase-1.3-server.jar hbase
 <?xml version="1.0"?>
 <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
 <configuration>
-       <!-- hbase存储数据的目录，不手动配置的话，默认是放到/tmp下，机器重启就丢失了 -->
-	<property>
-		<name>hbase.rootdir</name>
-		<value>file:///Users/liupei/Desktop/tools/hbase-1.3.1/hbaseroot</value>
-	</property>
-       <!-- 程序中连接的时候，一直超时，我就加了这个配置，也不知道hbase自带的zk默认超时时间是多少 -->
-	<property>
-	    <name>zookeeper.session.timeout</name>
-	    <value>120000</value>
-	</property>
-       <!-- 这个好像是为了解决phoenix连接有个啥报错的 -->
-	<property>
-	  <name>hbase.regionserver.wal.codec</name>
-	  <value>org.apache.hadoop.hbase.regionserver.wal.IndexedWALEditCodec</value>
-	</property>
+    <!-- hbase存储数据的目录，不手动配置的话，默认是放到/tmp下，机器重启就丢失了 -->
+    <property>
+        <name>hbase.rootdir</name>
+        <value>file:///Users/liupei/Desktop/tools/hbase-1.3.1/hbaseroot</value>
+    </property>
+    <!-- 程序中连接的时候，一直超时，我就加了这个配置，也不知道hbase自带的zk默认超时时间是多少 -->
+    <property>
+        <name>zookeeper.session.timeout</name>
+        <value>120000</value>
+    </property>
+    <!-- 这个好像是为了解决phoenix连接有个啥报错的 -->
+    <property>
+        <name>hbase.regionserver.wal.codec</name>
+        <value>org.apache.hadoop.hbase.regionserver.wal.IndexedWALEditCodec</value>
+    </property>
 </configuration>
 
 启动hbase:
