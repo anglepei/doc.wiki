@@ -295,9 +295,9 @@ cache.db-cache-time = 180000
 # Data Type:  Double
 # Mutability: MASKABLE
 cache.db-cache-size = 0.5
-
+```
 这个文件里面需要添加
-gremlin.graph=org.janusgraph.core.JanusGraphFactory
+``gremlin.graph=org.janusgraph.core.JanusGraphFactory``
 还有下面这行如何不添加，默认janusgraph的表名就是janusgraph:
 storage.hbase.table=janusgraph3
 ```
