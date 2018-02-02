@@ -330,3 +330,5 @@ cd janusgraph-0.2.0-hadoop2
 nohup ./bin/gremlin-server.sh conf/gremlin-server/gremlin-server.yaml &
 这个会把启动日志打印到nohup.out文件中，启动成功，最后一行日志长这样：
 7533 [gremlin-server-boss-1] INFO  org.apache.tinkerpop.gremlin.server.GremlinServer  - Channel started at port 8182.
+
+然后可以再程序里连接gremlinServer,
