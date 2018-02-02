@@ -30,9 +30,9 @@ cp apache-phoenix-4.13.0-HBase-1.3-bin/phoenix-4.13.0-HBase-1.3-server.jar hbase
 ```
 #export HBASE_MANAGES_ZK=true
 ```
-这行，并把注释去掉，代表启用hbase自带zk。
+把注释去掉，代表启用hbase自带zk。
 
-接着修改/hbase-1.3.1/conf/hbase-site.xml文件，长这样：
+* 修改/hbase-1.3.1/conf/hbase-site.xml文件，长这样：
 ```
 <?xml version="1.0"?>
 <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
@@ -54,7 +54,7 @@ cp apache-phoenix-4.13.0-HBase-1.3-bin/phoenix-4.13.0-HBase-1.3-server.jar hbase
     </property>
 </configuration>
 ```
-启动hbase:
+* 启动hbase:
 ```
 cd /hbase-1.3.1
 ./bin/start-hbase.sh
