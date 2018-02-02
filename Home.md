@@ -22,15 +22,15 @@ janusgraph-0.2.0-hadoop2
 
 ### 2. hbase启动
 
-将phoenix下的一个jar包移到hbase的lib下面：
+* 将phoenix下的一个jar包移到hbase的lib下面：
 ```
 cp apache-phoenix-4.13.0-HBase-1.3-bin/phoenix-4.13.0-HBase-1.3-server.jar hbase-1.3.1-bin /lib
 ```
 因为hbase启动要有一个zk,在/hbase-1.3.1/conf/hbase-env.sh中，打开这个文件，找到
 ```
-export HBASE_MANAGES_ZK=true
+#export HBASE_MANAGES_ZK=true
 ```
-* 这行，并把注释去掉，代表启用hbase自带zk。
+这行，并把注释去掉，代表启用hbase自带zk。
 
 接着修改/hbase-1.3.1/conf/hbase-site.xml文件，长这样：
 ```
