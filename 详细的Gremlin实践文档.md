@@ -68,9 +68,17 @@ TinkerGraph是一个内存图，不会有任何自动保存在磁盘里。他是
 以Asciidoc格式预订手稿:
 * https://github.com/krlawrence/graph/tree/master/book
 
+最新的PDF和HTML快照：
+这些文件会定期更新
+* http://kelvinlawrence.net/book/Gremlin-Graph-Guide.pdf
+* http://kelvinlawrence.net/book/Gremlin-Graph-Guide.html
 
+官方图书以多种格式发布
+官方版本包括Asciidoc，HTML，PDF，ePub，MOBI和DocBook版本以及所有样本和其他材料的快照。我的目标是每月发布一次正式版本，提供足够的新材料以证明其正确性。电子书和MOBI版本确实是用电子阅读器阅读的设备，因此所有源代码突出显示都使用白色背景，以便于在单色设备上阅读。如果可能的话，我建议使用PDF版本，因为它有页码。如果您喜欢将本书作为网页阅读，那么请务必使用HTML版本。你将不会得到任何分页或页码。可以使用Linux系统上的Yelp等工具读取DocBook格式，但主要包括这些格式，以便人们可以使用它来生成其他格式，这些格式我还没有提供。 MOBI和ePub版本目前存在问题，导致链接出现错误的文字。除此之外，他们应该可以工作，尽管您可能需要更改您在设备上使用的字体大小以使其更易于阅读。
+* https://github.com/krlawrence/graph/releases
 
-
+示例数据：
+* https://github.com/krlawrence/graph/tree/master/sample-data
 
 
 
