@@ -58,4 +58,47 @@ TinkerGraph是一个内存图，不会有任何自动保存在磁盘里。他是
 第八章 延伸阅读
 我最后提供了几个有用网站的链接，您可以在这里找到本书涵盖的许多主题和技术的工具和文档。
 ```
+## 1.5 介绍本书的源代码、示例程序和数据
+
+所有与这个项目相关的工作都在github上执行。下面提供了一个找到关键组件的列表。本书中的示例使用了一个称为air- routes.graphml的示例图，其中包含基于3,370多个机场之间的世界航空公司航线网络的图表。示例图形数据，相当多的示例代码和一些更大的演示应用程序都可以在承载书籍手稿的相同GitHub位置上找到。您还可以在同一个GitHub位置以各种格式（HTML，PDF，DocBook / XML，MOBI和EPUB）查找本书的发行版。示例程序包括独立的Java，Groovy和Ruby示例以及可以从Gremlin控制台运行的许多示例。从独立程序和Gremlin控制台中使用Gremlin有一些区别。示例程序演示了这些差异中的几个。示例应用程序区域包含一个完整的示例HTML和JavaScript应用程序，可让您以可视方式浏览航线图。 GitHub项目的主页包含一个README.md文件以帮助您浏览网站。以下是本书附带的各种资源的链接。
+
+程序仓库：
+* https://github.com/krlawrence/graph
+
+以Asciidoc格式预订手稿:
+* https://github.com/krlawrence/graph/tree/master/book
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
