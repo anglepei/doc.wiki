@@ -20,7 +20,7 @@ air-routes.graphml这个文件是一个包含43400条航线和3373个机场之�
 
 这本书的示例现在都使用了Apache Tinkerpop 3.3进行了测试，这个版本有些重大的更新，也使用了Apache Tinkerpop 3.3.1进行测试。
 
-TinkerGraph是一个内存图，不会有任何自动保存在磁盘里。他是Apache Tinkerpop 3 下载的一部分。本教程的目的是让那些很少或者没有图方面知识的人快速使用gremlin控制台和air-routes图。本书后面，将会使用janusgraph、Apache Cassandra、Gremlin Server和Apache Elastic Search等技术来构建可扩展的和持久化的图存储，并且还使用gremlin查询来遍历。作者将给出独立的Java和Groovy应用程序的实例以及使用gremlin控制台，还有几个Ruby的实例。
+TinkerGraph是一个内存图，不会有任何自动保存在磁盘里。他是Apache Tinkerpop 3 下载的一部分。本教程的目的是让那些很少或者没有图方面知识的人快速使用gremlin控制台和air-routes图。本书后面，将会使用janusgraph、Apache Cassandra、Gremlin Server和Apache Elastic Search等技术来构建可扩展的和持久化的图存储，并且还使用gremlin查询来遍历。我将给出独立的Java和Groovy应用程序的实例以及使用gremlin控制台，还有几个Ruby的实例。
 
 在本书的前几章，主要关注如何使用gremlin展示不同类型的查询。这些不同的查询会返回很多输出，这里只选择几种输出，更深入的介绍可以参考4，5，6章。
 ```
