@@ -8,7 +8,7 @@
 
 ## 1.2 欢迎反馈
 
-欢迎任何形式的反馈，并且可以在https://github.com/krlawrence/ graph开个主题讨论。
+欢迎任何形式的反馈，并且可以在https://github.com/krlawrence/graph 开个主题讨论。
 
 ## 1.3 一些感谢语
 
