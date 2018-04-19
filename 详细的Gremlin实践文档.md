@@ -178,8 +178,125 @@ $ gremlin --help
 ```
 查看Gremlin版本：
 ```
-gremlin> Gremlin.version
+  gremlin> Gremlin.version
 ```
+#### 2.2.2 将控制台输出保存到文件
+```
+  gremlin>:record start mylog.txt
+  gremlin>g.v().count()
+  gremlin>:record stop 
+``` 
+打开/usr/install/janusgraph-0.2.0-hadoop2/mylog.txt：
+```
+// OPENED: Wed Apr 18 18:01:59 CST 2018
+// RESULT: mylog.txt
+g.V().count().next()
+// RESULT: 608
+:record stop
+// CLOSED: Wed Apr 18 18:02:12 CST 2018
+```
+### 2.3 介绍TinkerGraph
+在你打开一种图后，比如TinkerGraph，可以通过命令graph.features() 查看此图支持哪些功能。
+TinkerGraph比较有用的一个用例是创建大图的子图并在本地使用它。TinkerGraph不支持janusgraph的事务和外部索引。在TinkerGraph中，顶点和边的UserSuppliedIds设置为true,表示指定生成顶点和边的ID值。大多数其他图形系统并非如此。
+
+在Gremlin控制台中运行时，默认情况下应该启用对TinkerGraph的支持。 如果出于任何原因，使用不了，可以通过发出以下命令来启用它：
+```
+gremlin>:plugin use tinkerpop.tinkergraph
+```
+一旦启用了TinkerGraph插件，您将需要关闭并重新加载Gremlin控制台。完成之后，您可以按如下方式从控制台创建一个新的TinkerGraph实例:
+```
+gremlin>graph=TinkerGraph.open()
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
