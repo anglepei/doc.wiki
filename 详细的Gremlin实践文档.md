@@ -225,10 +225,84 @@ GraphML和GraphJSON
 GraphML被TinkerPop和许多其他工具所广泛认可，例如Gephi，一种用于可视化图形数据的流行开源工具。
 ```
 
+```
 
+  // Query the properties of vertex 3
+  g.V(3).valueMap(true).unfold()
+  id=3
+  label=airport
+  type=[airport]
+  code=[AUS]
+  icao=[KAUS]
+  desc=[Austin Bergstrom International Airport]
+  region=[US-TX]
+  runways=[2]
+  longest=[12250]
+  elev=[542]
+  country=[US]
+  city=[Austin]
+  lat=[30.1944999694824]
+  lon=[-97.6698989868164]
+```
+```
+   Air Routes Graph (v0.77, 2017-Oct-06) contains:
+    3,374 airports
+    43,400 routes
+    237 countries (and dependent areas)
+    7 continents
+    3,619 total nodes
+    50,148 total edges
+  Additional observations:
+    Longest route is between DOH and AKL (9,025 miles)
+    Shortest route is between WRY and PPW (2 miles)
+    Average route distance is 1,164.747 miles.
+    Longest runway is 18,045ft (BPX)
+    Shortest runway is 1,300ft (SAB)
+    Furthest North is LYR (latitude: 78.2461013793945)
+    Furthest South is USH (latitude: -54.8433)
+    Furthest East is SVU (longitude: 179.341003418)
+    Furthest West is TVU (longitude: -179.876998901)
+    Closest to the Equator is MDK (latitude: 0.0226000007242)
+    Closest to the Greenwich meridian is LDE (longitude: -0.006438999902457)
+    Highest elevation is DCY (14,472 feet)
+    Lowest elevation is GUW (-72 feet)
+    Maximum airport node degree (routes in and out) is 544 (FRA)
+    Country with the most airports: United States (579)
+    Continent with the most airports: North America (978)
+    Average degree (airport nodes) is 25.726
+    Average degree (all nodes) is 25.856
 
+```
+按路线总数排序的前15个机场（进出）。 在图形术语中，这通常称为顶点度:
+```
+      POS   ID  CODE  TOTAL     DETAILS
+       1    52   FRA  (544)  out:272 in:272
+       2    70   AMS  (541)  out:269 in:272
+       3   161   IST  (540)  out:270 in:270
+       4    51   CDG  (524)  out:262 in:262
+       5    80   MUC  (474)  out:237 in:237
+       6    64   PEK  (469)  out:234 in:235
+       7    18   ORD  (464)  out:232 in:232
+       8     1   ATL  (464)  out:232 in:232
+       9    58   DXB  (458)  out:229 in:229
+      10     8   DFW  (442)  out:221 in:221
+      11   102   DME  (428)  out:214 in:214
+      12    67   PVG  (402)  out:201 in:201
+      13    50   LGW  (400)  out:200 in:200
+      14    13   LAX  (390)  out:195 in:195
+      15    74   MAD  (384)  out:192 in:192
+ 
+```
+很多Gremlin查询语句都可以生成这种统计，可以参考脚本文件graph-stats.groovy：https://github.com/ krlawrence/graph/tree/master/sample-code
 
+### 2.5 TinkerPop 3升级说明
+介绍Tinkerpop 2 到 Tinkerpop 3的一些变化，TinkerPop 3至少需要Java 8 v45。 它不会在基于我的测试的早期版本的Java 8上运行。
 
+#### 2.5.1 创建一个TinkerGraph TP2和TP3
+```
+ graph = new TinkerGraph()  // TinkerPop 2
+ graph = TinkerGraph.open() // TinkerPop 3
+```
 
 
 
