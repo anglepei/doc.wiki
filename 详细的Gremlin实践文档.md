@@ -172,6 +172,10 @@ $ gremlin -e mycode.groovy
 ```
 $ gremlin -i mycode.groovy
 ```
+您可以通过键入gremlin - help来获得有关Gremlin控制台的所有命令行选项的帮助。 你应该找回一些看起来像这样的帮助文字
+```
+$ gremlin --help
+```
 查看Gremlin版本：
 ```
 gremlin> Gremlin.version
