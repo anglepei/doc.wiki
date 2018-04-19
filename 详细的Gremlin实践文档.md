@@ -138,9 +138,9 @@ Documentation
 * http://tinkerpop.apache.org/docs/current/reference/
 
 任何启用Tinkerpop的图数据库都可以使用Gremlin查询语言和响应的API进行访问。我们也可以使用Tinkerpop API来编写java语言的客户端代码来访问启用Tinkpop的图。本书大部分使用Gremlin控制台使用本地图进行工作。
-```
-第六章中，将看到Gremin Server和其他的支持Apache Tinkerpop3的环境。大部分Apache Tinkerpop是Java开发的，但也有许多其他语言(Python和Groovy)可用的绑定。 部分Tinkerpop本身是Groovy中开发的，最著名的是Gremin控制台，在向Console输入查询或通过REST API将它们发送到Gremlin服务器时，我们可以将Groovy语法与Gremlin一起使用。
-```
+
+* 第六章中，将看到Gremin Server和其他的支持Apache Tinkerpop3的环境。大部分Apache Tinkerpop是Java开发的，但也有许多其他语言(Python和Groovy)可用的绑定。 部分Tinkerpop本身是Groovy中开发的，最著名的是Gremin控制台，在向Console输入查询或通过REST API将它们发送到Gremlin服务器时，我们可以将Groovy语法与Gremlin一起使用。
+
 
 
 
