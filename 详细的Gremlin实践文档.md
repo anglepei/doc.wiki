@@ -201,13 +201,18 @@ TinkerGraph比较有用的一个用例是创建大图的子图并在本地使用
 
 在Gremlin控制台中运行时，默认情况下应该启用对TinkerGraph的支持。 如果出于任何原因，使用不了，可以通过发出以下命令来启用它：
 ```
-gremlin>:plugin use tinkerpop.tinkergraph
+ gremlin>:plugin use tinkerpop.tinkergraph
 ```
 一旦启用了TinkerGraph插件，您将需要关闭并重新加载Gremlin控制台。完成之后，您可以按如下方式从控制台创建一个新的TinkerGraph实例:
 ```
-gremlin>graph=TinkerGraph.open()
+ gremlin>graph=TinkerGraph.open()
+```
+打开图遍历对象：
+```
+ gremlin>g=graph.traversal()
 ```
 
+#### 2.4 介绍air-routes图
 
 
 
