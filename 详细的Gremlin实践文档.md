@@ -114,28 +114,28 @@ Gremlin
 Gremlin Console
  一个处理本地和远程图的交互式shell
 ```
- http://tinkerpop.apache.org/docs/current/reference/#gremlin-console
+* http://tinkerpop.apache.org/docs/current/reference/#gremlin-console
 ```
 Gremlin Server 
  允许通过HTTP/Web套接字连接远程图形
 ```
- http://tinkerpop.apache.org/docs/current/reference/#gremlin-server
+* http://tinkerpop.apache.org/docs/current/reference/#gremlin-server
 ```
 TinkerGraph
  适合用来学习的一个小的内存图实现
 ```
- http://tinkerpop.apache.org/docs/current/reference/#tinkergraph-gremlin
+* http://tinkerpop.apache.org/docs/current/reference/#tinkergraph-gremlin
 ```
 Programming Interfaces
  Java实现的程序接口集
 ```
- http://tinkerpop.apache.org/javadocs/current/full/
+* http://tinkerpop.apache.org/javadocs/current/full/
 ```
 Documentation
  一个用户指南、教程和API文档
 ```
- http://tinkerpop.apache.org/docs/current/
- http://tinkerpop.apache.org/docs/current/reference/
+* http://tinkerpop.apache.org/docs/current/
+* http://tinkerpop.apache.org/docs/current/reference/
 
 
 
