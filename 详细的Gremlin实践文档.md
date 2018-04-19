@@ -126,12 +126,12 @@ TinkerGraph
  http://tinkerpop.apache.org/docs/current/reference/#tinkergraph-gremlin
 ```
 ```
-程序接口
+Programming Interfaces
  Java实现的程序接口集
  http://tinkerpop.apache.org/javadocs/current/full/
 ```
 ```
-文档
+Documentation
  一个用户指南、教程和API文档
   http://tinkerpop.apache.org/docs/current/
   http://tinkerpop.apache.org/docs/current/reference/
