@@ -139,9 +139,27 @@ Documentation
 
 任何启用Tinkerpop的图数据库都可以使用Gremlin查询语言和响应的API进行访问。我们也可以使用Tinkerpop API来编写java语言的客户端代码来访问启用Tinkpop的图。本书大部分使用Gremlin控制台使用本地图进行工作。
 
-* 第六章中，将看到Gremin Server和其他的支持Apache Tinkerpop3的环境。大部分Apache Tinkerpop是Java开发的，但也有许多其他语言(Python和Groovy)可用的绑定。 部分Tinkerpop本身是Groovy中开发的，最著名的是Gremin控制台，在向Console输入查询或通过REST API将它们发送到Gremlin服务器时，我们可以将Groovy语法与Gremlin一起使用。
+第六章中，将看到Gremin Server和其他的支持Apache Tinkerpop3的环境。大部分Apache Tinkerpop是Java开发的，但也有许多其他语言(Python和Groovy)可用的绑定。 部分Tinkerpop本身是Groovy中开发的，最著名的是Gremin控制台，在向Console输入查询或通过REST API将它们发送到Gremlin服务器时，我们可以将Groovy语法与Gremlin一起使用。
 
+这本书的示例主要是基于Apache Tinkerpop 3.3 、TinkerGraph图、Gremlin控制台以及一些支持Apache Tinkerpop 3 的图存储来展示的。
 
+### 2.2 Gremlin 控制台
+要学习本教程，您需要安装Gremlin控制台或访问启用TinkerPop3 / Gremlin的图形存储库，如TinkerGraph或JanusGraph。
+
+#### 2.2.1 下载安装和运行控制台
+下载gremlin zip包，并解压：http://tinkerpop.apache.org/ 
+本书使用的Java版本1.8.0_131。
+启动gremlin：
+```
+ $ ./gremlin.sh
+\,,,/
+           (o o)
+  -----oOOo-(3)-oOOo-----
+  plugin activated: tinkerpop.server
+  plugin activated: tinkerpop.utilities
+  plugin activated: tinkerpop.tinkergraph
+  gremlin>
+``` 
 
 
 
