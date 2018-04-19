@@ -214,8 +214,16 @@ TinkerGraph比较有用的一个用例是创建大图的子图并在本地使用
 
 #### 2.4 介绍air-routes图
 
+air-routes.graphml下载：
+* https://github.com/krlawrence/ graph/tree/master/sample-data
+两种场景的图形序列化格式：
+```
+GraphML和GraphJSON
+```
 
-
+```
+GraphML被TinkerPop和许多其他工具所广泛认可，例如Gephi，一种用于可视化图形数据的流行开源工具。
+```
 
 
 
