@@ -99,6 +99,46 @@ TinkerGraph是一个内存图，不会有任何自动保存在磁盘里。他是
 图中的顶点和节点是同义词，但是tinkerpop文档多数使用顶点，所以我除了少数例外也都使用顶点。
 
 
+# 第二章 开始入门
+需要下载Tinkerpop项目下的GremLin控制台。
+
+## 2.1 什么是Apache Tinkerpop?
+Apache Tinkerpop是Apache项目基金会的一个顶级项目，是图计算框架。主页：http://tinkerpop.apache.org/
+
+这个项目包含以下组件：
+```
+Gremlin
+ 图遍历(查询)语言
+```
+```
+Gremlin Console
+ 一个处理本地和远程图的交互式shell
+ http://tinkerpop.apache.org/docs/current/reference/#gremlin-console
+```
+```
+Gremlin Server 
+ 允许通过HTTP/Web套接字连接远程图形
+ http://tinkerpop.apache.org/docs/current/reference/#gremlin-server
+```
+```
+TinkerGraph
+ 适合用来学习的一个小的内存图实现
+ http://tinkerpop.apache.org/docs/current/reference/#tinkergraph-gremlin
+```
+```
+程序接口
+ Java实现的程序接口集
+ http://tinkerpop.apache.org/javadocs/current/full/
+```
+```
+文档
+ 一个用户指南、教程和API文档
+  http://tinkerpop.apache.org/docs/current/
+  http://tinkerpop.apache.org/docs/current/reference/
+```
+
+
+
 
 
 
