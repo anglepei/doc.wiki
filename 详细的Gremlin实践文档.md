@@ -160,12 +160,22 @@ Documentation
   plugin activated: tinkerpop.tinkergraph
   gremlin>
 ``` 
-
-
-
-
-
-
+您可以通过键入help获取可用命令的列表。 请注意，控制台本身的所有命令都以冒号“：”作为前缀。
+```
+  gremlin>:help
+```
+大多数情况下，您将以交互模式运行Gremlin控制台。 但是，您也可以将文件的名称作为命令行参数传递，前面加上-e标志，Gremlin将执行该文件并退出。 例如，如果您有一个名为“mycode.groovy”的文件，您可以直接从命令行窗口或终端窗口执行它，如下所示：
+```
+$ gremlin -e mycode.groovy
+```
+如果只执行不退出：
+```
+$ gremlin -i mycode.groovy
+```
+查看Gremlin版本：
+```
+gremlin> Gremlin.version
+```
 
 
 
