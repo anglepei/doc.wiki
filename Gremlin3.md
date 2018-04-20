@@ -188,6 +188,7 @@ gremlin> g.V().hasLabel('continent').group().by('code').by(out().count())
 // How many airports in there in France (having first counted all countries)
 gremlin> g.V().hasLabel('airport').groupCount().by('country').select('FR')
 ==>59
+
 // How many airports are there in France, Greece and Belgium respectively?
 gremlin> g.V().hasLabel('airport').groupCount().by('country').select('FR','GR','BE')
 ==>[FR:58,GR:39,BE:5]
