@@ -305,15 +305,35 @@ GraphML被TinkerPop和许多其他工具所广泛认可，例如Gephi，一种�
 ```
 
 
+#### 2.5.2 TP2和TP3分别加载图graphml文件
 
+```
+ graph.loadGraphML('air-routes.graphml') // TinkerPop 2
+ graph.io(graphml()).readGraph('air-routes.graphml') // TinkerPop 3
+```
 
+#### 2.5.3 关于TinkerPop.sugar插件的一些话
+可以从Gremlin控制台启用sugar支持：
+```
+:plugin use tinkerpop.sugar
+```
 
+* Gremlin控制台记住了重启之间启用了哪些插件。
 
+在本书的当前修订版中，我尝试从示例中删除对TinkerPop.sugar插件的依赖。 通过不使用Sugar，本书中显示的查询应该非常容易地移植到其他启用TinkerPop 3的图形平台上。 由于TinkerPop的不断发展和新功能的定期添加，少数查询可能无法在3.2之前的TinkerPop版本上运行。
+Tinkerpop.sugar插件允许一些查询以更简写或惰性的形式表达，通常会忽略对values（）的引用并舍弃括号。 例如：
+```
+ // With Sugar enabled
+  g.V.hasLabel('airport').code
+  // Without Sugar enabled
+  g.V().hasLabel('airport').values('code')
+```
+Tinkerpop.suger插件可以简写一些查询，但还是建议写完整的查询，这样在图中允许更高效。
+另外，由于TinkerPop 3引入了更改，使用Sugar将不会像使用正常的Gremlin语法那样具有表现性。
 
-
-
-
-
+### 2.6 使用Gremlin控制台加载air-routes图
+可以将air-routes图放到文件中，然后用:load命令加载并运行它，或者手动将每行输入控制台。
+文件load-air-routes-graph.groovy中展示了下面使用的命令：https://github.com/ krlawrence/graph/tree/master/sample-data
 
 
 
