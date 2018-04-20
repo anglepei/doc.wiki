@@ -234,18 +234,45 @@ Tinkerpop.suger插件可以简写一些查询，但还是建议写完整的查�
 可以将air-routes图放到文件中，然后用:load命令加载并运行它，或者手动将每行输入控制台。
 文件load-air-routes-graph.groovy中展示了下面使用的命令：https://github.com/ krlawrence/graph/tree/master/sample-data
 
+```
+这些命令创建一个内存TinkerGraph，它将使用LONG值表示顶点和边缘ID。 TinkerPop 3引入了遍历的概念，作为加载图的一部分，我们还设置了一个名为g的图遍历源，我们将在后面的图的查询中引用它。 可以通过设置max-iteration来控制Gremlin控制台显示的输出行数，默认100.
+```
+load-air-routes-graph.groovy：
+```
+  conf = new BaseConfiguration()
+  conf.setProperty("gremlin.tinkergraph.vertexIdManager","LONG")
+  conf.setProperty("gremlin.tinkergraph.edgeIdManager","LONG")
+  graph = TinkerGraph.open(conf)
+  graph.io(graphml()).readGraph('air-routes.graphml')
+  g=graph.traversal()
+  :set max-iteration 1000
+```
+如果没有指定上面的IDManager,默认使用的是字符串"3"而不是数字3.
+
+加载上述文件：
+```
+gremlin>:load load-air-routes-graph.groovy
+```
+* 如果找不到文件，就加上绝对路径
+
+```
+gremlin> graph.toString()
+==>tinkergraph[vertices:3619 edges:50148]
+```
 
 
+### 2.7 关闭一些Gremlin控制台的输出
+有时候你执行查询将结果放入了一个变量中，不想看gremlin执行的所有步骤，可以在结尾加一个";[]"：
+```
+gremlin> a=g.V().has('code','AUS').out().toList();[]
+```
 
+### 2.8 关于索引和shcemas的一些话
 
+有些图实现必须要有索引，需要先准备schemas和索引，才能使用图。这些图往往在进行全图搜索的时候必须是建了索引的字段。TinkerGraph也支持一些索引功能，后面第四章会介绍。使用TinkerGraph时，不需要提前定义shcema。 每个属性的类型都是在创建时导出的。 这是一个非常方便的功能，可以让我们提高工作效率并快速做一些实验。
 
-
-
-
-
-
-
-
+在生成环境中，一些大图索引的创建和管理一般使用 Apache Solr or Apache Elastic Search。
+对任何图数据库来说，创建索引是比较好的实现方式。
 
 
 
