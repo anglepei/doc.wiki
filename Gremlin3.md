@@ -31,33 +31,169 @@ Gremlin：
 gremlin> g.V().hasLabel('airport').groupCount().by('country')
 ```
 
+Gremlin中没有传统数据库join的概念，因为在图中该连接的已经连接，这是个核心概念，对很多场景来说，图库比传统数据库性能更好。
+
+图形数据库通常是存储和建模网络的理想选择。 航线图是网络图的一个例子，社交网络当然是另一个很好的例子。 网络也可以使用关系型数据库进行建模，但是当您探索网络并提出诸如“谁是我朋友的朋友？”这样的问题时 在社交网络或“我可以从哪里乘坐最多两站？” 事情迅速变得复杂，并导致需要多个连接。
+
+传统数据库再建一张行程表：
+```
+  SRC  DEST  DIST
+  ---  ----  ----
+  ATL  DFW   729
+  ATL  FRA   4600
+  AUS  DFW   190
+  AUS  LHR   4901
+  BOM  AGR   644
+  BOM  LHR   4479
+  CDG  DFW   4933
+  CDG  FRA   278
+  CDG  LHR   216
+  DFW  FRA   5127
+  DFW  LHR   4736
+  LHR  BOM   4479
+  LHR  FRA   406
+  YYZ  FRA   3938
+  YYZ  LHR   3544
+```
+
+查询从AUS到AGR,中间只停留两次：
+SQL
+```
+    select a1.code,r1.dest,r2.dest,r3.dest from airports a1
+    join routes r1 on a1.code=r1.src
+    join routes r2 on r1.dest=r2.src
+    join routes r3 on r2.dest=r3.src
+    where a1.code='AUS' and r3.dest='AGR';
+```
+Gremlin
+```
+gremlin> g.V().has('code','AUS').out().out().out().has('code','AGR').path().by('code')
+```
+还可以使用Gremlin
+```
+gremlin> g.V().has('code','AUS').repeat(out()).times(3).has('code','AGR').path().by('code')
+```
+由此，对于非常连接的数据，图数据库提供了一种非常好的方式来存储这些数据，而Gremlin提供了一种很好且相当直观的方式来有效地遍历数据。
+
+图数据库的顶点和边都有唯一的ID，可以是用户提供的ID，但更多的是你首次创建顶点或边的时候图形系统自动生成。
 
 
+### 3.2 一些相对基础的Gremlin查询
+图查询通常被称为遍历，遍历由指链接在一起的一步或多步(基本上是方法)组成。
 
+```
+g.V(): 查看图中所有顶点
+g.E(): 查看图中所有边
+has():
+hasLabel():
+```
 
+```
+ gremlin> g.V().hasLabel('airport').has('code','DFW')
+ gremlin> g.V().has('airport','code','DFW')
+```
 
+next()步骤，结束图遍历，并将我们遍历的结果存到一个对象中，进而可以对这个对象进一步操作
+```
+ gremlin> g.V().has('airport','code','DFW').next().getClass()
+ ==>class org.apache.tinkerpop.gremlin.tinkergraph.structure.TinkerVertex
+ gremlin> g.V().has('airport','code','DFW').getClass().getMethods()
+ ...
+```
+#### 3.2.1 从顶点获取它的属性值
 
+我们可以对顶点和边的属性进行增、删、查操作
+```
+// What property values are stored in the DFW vertex?
+ gremlin> g.V().has('airport','code','DFW').values()
+ ==>US
+ ==>DFW
+ ==>13401
+ ==>Dallas
+ ==>607
+ ==>KDFW
+ ==>-97.0380020141602
+ ==>airport
+ ==>US-TX
+ ==>7
+ ==>32.896800994873
+ ==>Dallas/Fort Worth International Airport
+```
+上面只获取了属性的值，而没有相关的key。
 
+```
+// Return just the city name property
+gremlin> g.V().has('airport','code','DFW').values('city')
+Dallas
+// Return the 'runways' and 'icao' property values.
+gremlin> g.V().has('airport','code','DFW').values('runways','icao')
+KDFW
+7
+```
+#### 3.2.2 给定顶点或边上是否存在特定的属性？
 
+```
+// Find all edges that have a 'dist' property
+gremlin> g.E().has('dist')
+// Find all vertices that have a 'region' property
+gremlin> g.V().has('region')
+// Find all the vertices that do not have a 'region' property
+gremlin> g.V().hasNot('region')
+// The above is shorthand for
+gremlin> g.V().not(has('region'))
+``` 
 
+#### 3.3.3 统计
 
+```
+// How many airports are there in the graph?
+gremlin> g.V().hasLabel('airport').count()
+==>3374
+```
+```
+// How many routes are there?
+gremlin> g.V().hasLabel('airport').outE('route').count()
+==>43400
+```
 
+#### 3.3.4 分组统计
 
+```
+// How many of each type of vertex are there?
+gremlin> g.V().groupCount().by(label)
+==>[continent:7,country:237,version:1,airport:3374]
+```
 
+可以得到同样结果：
+```
+// How many of each type of vertex are there?
+gremlin> g.V().label().groupCount()
+==>[continent:7,country:237,version:1,airport:3374]
+```
+也可得到同样结果：
+```
+// As above but using group()
+gremlin> g.V().group().by(label).by(count())
+==>[continent:7,country:237,version:1,airport:3374]
+```
+```
+gremlin> g.V().hasLabel('country').group().by('code').by(out().count())
+```
+```
+// How many airports are there in each continent?
+gremlin> g.V().hasLabel('continent').group().by('code').by(out().count())
+==>[EU:583,AS:932,NA:978,OC:284,AF:294,AN:0,SA:303]
+```
+```
+// How many airports in there in France (having first counted all countries)
+gremlin> g.V().hasLabel('airport').groupCount().by('country').select('FR')
+==>59
+// How many airports are there in France, Greece and Belgium respectively?
+gremlin> g.V().hasLabel('airport').groupCount().by('country').select('FR','GR','BE')
+==>[FR:58,GR:39,BE:5]
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+### 3.3 遍历整个图
 
 
 
