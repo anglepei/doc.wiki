@@ -196,6 +196,169 @@ gremlin> g.V().hasLabel('airport').groupCount().by('country').select('FR','GR','
 
 ### 3.3 遍历整个图
 
+使用Gremlin以这种方式遍历图很容易,有一些情况是你想要做的就是返回边或者作为查询结果的顶点和边的组合，Gremlin也允许这样做。我们将探索很多方法来修改在即将出现的章节中遍历图的方式。
+
+下表中都是用Gremlin来遍历图的步骤，本书中都有用到。(*表示可以带个边lavel的参数)
+```
+out *
+Outgoing adjacent vertices.
+in *
+Incoming adjacent vertices.
+both *
+Both incoming and outgoing adjacent vertices.
+outE *
+Outgoing incident edges.
+inE *
+Incoming incident edges.
+bothE *
+Both outgoing and incoming incident edges.
+outV
+Outgoing vertex.
+inV
+Incoming vertex.
+otherV
+The vertex that was not the vertex we came from.
+```
+
+#### 3.3.1 图遍历的简单示例
+```
+// Where can I fly to from Austin?
+// fold将结果放到一个list里面
+gremlin> g.V().has('airport','code','AUS').out().values('code').fold()
+```
+```
+// Where can I fly to from Austin, with one stop on the way?
+// 此查询结果不排除AUS
+gremlin> g.V().has('airport','code','AUS').out('route').out('route').values('code')
+```
+```
+// What routes come in to LCY?
+g.V().has('airport','code','LCY').in('route').values('code')
+```
+
+```
+ // Flights from London Heathrow (LHR) to airports in the USA
+g.V().has('code','LHR').out('route').has('country','US').values('code')
+```
+
+#### 3.3.2 我访问过什么顶点和边？——介绍路径
+
+by步骤跟着path后以循环方式处理,这里虽然我们的返回结果有三个，但是我们只需要两个by步骤，因为第一个和第三个是一样的取值(.by('code'))：
+```
+// 取自path中顶点、边、顶点的三个值：
+g.V().has('airport','code','LCY').outE().inV().
+        path().by('code').by('dist').by('code')
+==>[LCY,636,NCE]
+...
+```
+
+```
+
+g.V().has('airport','code','LCY').out().limit(5).values('runways').
+        path().by('code').by('code').by()
+```
+```
+//取自path中三个顶点的code:
+g.V().has('airport','code','AUS').out().out().path().by('code').limit(10)
+[AUS,EWR,YYZ]
+  [AUS,EWR,YVR]
+  [AUS,EWR,LHR]
+  [AUS,EWR,CDG]
+  [AUS,EWR,FRA]
+  [AUS,EWR,NRT]
+  [AUS,EWR,DEL]
+  [AUS,EWR,DUB]
+  [AUS,EWR,HKG]
+  [AUS,EWR,PEK]
+
+g.V().has('airport','code','AUS').out().as('a').out().as('b').
+        path().by('code').from('a').to('b').limit(10)
+[EWR,YYZ]
+  [EWR,YVR]
+  [EWR,LHR]
+  [EWR,CDG]
+  [EWR,FRA]
+  [EWR,NRT]
+  [EWR,DEL]
+  [EWR,DUB]
+  [EWR,HKG]
+  [EWR,PEK]
+
+//获取跟上面一样结果
+g.V().has('airport','code','AUS').out().as('a').out().
+        path().by('code').from('a').limit(10)
+```
+
+```
+ g.V().has('airport','code','AUS').out().out().out().
+        path().by('code').limit(10)
+  [AUS,EWR,YYZ,ATL]
+  [AUS,EWR,YYZ,AUS]
+  [AUS,EWR,YYZ,BNA]
+  [AUS,EWR,YYZ,BOS]
+  [AUS,EWR,YYZ,BWI]
+  [AUS,EWR,YYZ,DCA]
+  [AUS,EWR,YYZ,DFW]
+  [AUS,EWR,YYZ,FLL]
+  [AUS,EWR,YYZ,IAD]
+  [AUS,EWR,YYZ,IAH]
+
+//取自 a 到 b 的路径顶点code
+g.V().has('airport','code','AUS').out().as('a').out().as('b').out().
+        path().by('code').from('a').to('b').limit(10)
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+  [EWR,YYZ]
+
+//取到 b 的路径顶点code
+g.V().has('airport','code','AUS').out().out().as('b').out().
+        path().by('code').to('b').limit(10)
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+  [AUS,EWR,YYZ]
+```
+
+
+```
+//浅尝辄止的试下dedup去重
+g.V().has('airport','code','AUS').as('a').out().out().as('b').out().
+        path().by('code').to('b').limit(10).dedup()
+  [AUS,EWR,YYZ]
+```
+#### 3.3.3 两点之间是否存在一条边？
+```
+g.V().has('code','AUS').out('route').has('code','DFW').hasNext()
+true
+g.V().has('code','AUS').out('route').has('code','SYD').hasNext()
+false
+```
+#### 3.3.4 使用as、select和project来遍历
+
+as步骤就是将一个遍历打个标签，后面还可以继续引用它。
+```
+g.V().has('code','DFW').as('from').out().
+        has('region','US-CA').as('to').
+        select('from','to')
+```
+
+
+
+
+
 
 
 
