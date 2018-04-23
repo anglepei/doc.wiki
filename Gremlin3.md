@@ -355,18 +355,61 @@ g.V().has('code','DFW').as('from').out().
         select('from','to')
 ```
 
+尽管路path骤更加方便，但在某些情况下，在内存和CPU使用方面可能非常昂贵，因此使用as和select可以记住这些替代技术。
+
+可以将一个遍历as为多个别名，后面用：
+```
+g.V().has('type','airport').limit(10).as('a','b','c').
+        select('a','b','c').
+          by('code').by('region').by(out().count())
+```
 
 
+```
+g.V().has('type','airport').limit(10).
+        project('a','b','c').
+by('code').by('region').by(out().count())
+```
+```
+g.V().has('type','airport').limit(10).
+         project('IATA','Region','Routes').
+by('code').by('region').by(out().count())
+```
 
+#### 3.3.5 使用多重的as步骤
 
+```
+// 后面一个a生效
+g.V(1).as('a').V(2).as('a').select('a')
+[2]
+```
 
+```
+//多个a都可以取出来
+g.V(1).as('a').V(2).as('a').select(first,'a')
+v[1]
+g.V(1).as('a').V(2).as('a').select(last,'a')
+v[2]
+g.V(1).as('a').V(2).as('a').select(all,'a')
+[v[1],v[2]]
+```
 
+```
+//only the second one is used because of the last keyword that is provided on the select step
+g.V().has('code','AUS').as('a').
+        out().as('a').limit(10).
+        select(last,'a').by('code').fold()
+[YYZ,LHR,FRA,MEX,PIT,PDX,CLT,CUN,MEM,CVG]
+```
 
-
-
-
-
-
+```
+//select(all,'a')不能直接用by步骤，需要先unflod一下
+g.V().has('code','AUS').as('a').
+        out().as('a').limit(10).
+        select(all,'a').unfold().values('code').fold()
+  [AUS,AUS,AUS,AUS,AUS,AUS,AUS,AUS,AUS,AUS,
+   YYZ,LHR,FRA,MEX,PIT,PDX,CLT,CUN,MEM,CVG]
+```
 
 
 
