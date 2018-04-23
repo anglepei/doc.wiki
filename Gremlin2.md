@@ -192,7 +192,7 @@ GraphML被TinkerPop和许多其他工具所广泛认可，例如Gephi，一种�
       15    74   MAD  (384)  out:192 in:192
  
 ```
-很多Gremlin查询语句都可以生成这种统计，可以参考脚本文件graph-stats.groovy：https://github.com/ krlawrence/graph/tree/master/sample-code
+很多Gremlin查询语句都可以生成这种统计，可以参考脚本文件graph-stats.groovy:https://github.com/krlawrence/graph/tree/master/sample-code
 
 ### 2.5 TinkerPop 3升级说明
 介绍Tinkerpop 2 到 Tinkerpop 3的一些变化，TinkerPop 3至少需要Java 8 v45。 它不会在基于我的测试的早期版本的Java 8上运行。
