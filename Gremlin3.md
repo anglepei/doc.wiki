@@ -411,6 +411,20 @@ g.V().has('code','AUS').as('a').
    YYZ,LHR,FRA,MEX,PIT,PDX,CLT,CUN,MEM,CVG]
 ```
 
+#### 3.3.6 检查两点之间的边
+
+```
+g.V().has('code','MIA').outE().as('e').inV().has('code','DFW').select('e')
+e[4127][16-route->8]
+g.V().has('code','MIA').outE().as('e').
+        inV().has('code','DFW').select('e').values('dist')
+1120
+
+//得到同样结果
+g.V().has('code','MIA').inE().as('e').
+        outV().has('code','DFW').select('e').values('dist')
+1120
+```
 
 
 
