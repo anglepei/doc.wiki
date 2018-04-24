@@ -425,6 +425,112 @@ g.V().has('code','MIA').inE().as('e').
         outV().has('code','DFW').select('e').values('dist')
 1120
 ```
+### 3.4 限制返回数量
+```
+// Only return the FIRST 20 results
+g.V().hasLabel('airport').values('code').limit(20)
+// Only return the LAST 20 results
+g.V().hasLabel('airport').values('code').tail(20)
+```
+可以优化下
+```
+// Only return the FIRST 20 results
+g.V().hasLabel('airport').limit(20).values('code')
+
+// Only return the FIRST 20 results
+g.V().hasLabel('airport').range(0,20).values('code')
+
+```
+
+限制查询时间最多10毫秒,即10秒内可以out多少次的结果：
+```
+// Limit the query to however much can be processed within 10 milliseconds
+g.V().has('airport','code','AUS').
+        repeat(timeLimit(10).out()).until(has('code','LHR')).path().by('code')
+```
+
+#### 3.4.1 获取某个范围的顶点
+```
+// Return the first two airport vertices found
+g.V().hasLabel('airport').range(0,2)
+v[1]
+v[2]
+
+// Return the fourth, fifth and sixth airport vertices found (zero based)
+g.V().hasLabel('airport').range(3,6)
+v[4]
+v[5]
+v[6]
+```
+
+-1表示直到list结尾
+```
+// Return all the remaining vertices starting at the 3500th one
+g.V().range(3500,-1)
+```
+使用range的时候，TinkerGraph可能会按顺序返回，但其他的Graph就不一定了。
+
+skip可以省略-1，这俩一个意思：
+```
+g.V().has('region','US-TX').skip(5).fold()
+g.V().has('region','US-TX').range(5,-1).fold()
+```
+
+```
+g.V().has('region','US-TX').fold()
+[v[3],v[8],v[11],v[33],v[38],v[39],v[186],v[273],v[278],v[289],v[314],v[356],v[357],v[
+358],v[361],v[368],v[370],v[390],v[394],v[404],v[405],v[423],v[426],v[428],v[1118],v[3
+313]]
+```
+```
+g.V().has('region','US-TX').fold().skip(local,3)[v[33],v[38],v[39],v[186],v[273],v[278],v[289],v[314],v[356],v[357],v[358],v[361],v[36
+8],v[370],v[390],v[394],v[404],v[405],v[423],v[426],v[428],v[1118],v[3313]]
+```
+#### 3.4.2 去重-dedup
+
+ dedup跟Groovy中的unique用法差不多。
+
+```
+g.V().has('region','GB-ENG').values('runways').fold()
+[2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,2,1,2,2,1,3,1,3,3,4,1,1]
+
+g.V().has('region','GB-ENG').values('runways').dedup().fold()
+[2,1,3,4]
+```
+
+可以指定去重的字段：
+```
+g.V().has('region','GB-ENG').dedup().by('runways').values('code','runways').fold()
+[LHR,2,LCY,1,BLK,3,LEQ,4]
+```
+
+```
+  g.V(3).as('a').V(4).as('c').both().as('b').limit(10).select('a','b','c')
+  [a:v[3],b:v[1],c:v[4]]
+  [a:v[3],b:v[3],c:v[4]]
+  [a:v[3],b:v[5],c:v[4]]
+  [a:v[3],b:v[6],c:v[4]]
+  [a:v[3],b:v[7],c:v[4]]
+  [a:v[3],b:v[8],c:v[4]]
+  [a:v[3],b:v[9],c:v[4]]
+  [a:v[3],b:v[10],c:v[4]]
+  [a:v[3],b:v[11],c:v[4]]
+  [a:v[3],b:v[12],c:v[4]]
+
+  g.V(3).as('a').V(4).as('c').both().as('b').limit(10).dedup('a','c').select('a','b','c')
+  [a:v[3],b:v[1],c:v[4]]
+```
+
+
+
+
+
+
+
+
+
+
+
 
 
 
