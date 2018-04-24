@@ -713,11 +713,179 @@ g.V().not(hasLabel('airport')).count()
  43400.0
 ```
 
+每个机场往外去的路线的平均数
 ```
 // Average number of outgoing routes from an airport.
 g.V().hasLabel('airport').local(out('route').count()).mean()
 12.863070539419088
 ```
+去掉mean步骤：
+```
+  g.V().hasLabel('airport').local(out('route').count()).limit(10)
+  232
+  38
+  59
+  55
+  129
+  87
+  93
+  220
+  141
+  135
+```
+
+```
+ //找出苏格兰的所有机场并排序
+ g.V().has('region','GB-SCT').order().by('code').values('code','city').fold()
+ [ABZ,Aberdeen,BEB,Balivanich,BRR,Eoligarry,CAL,Campbeltown,DND,Dundee,EDI,Edinburgh,EO
+  I,Eday,FIE,Fair Isle,FOA,Foula,GLA,Glasgow,ILY,Port Ellen,INV,Inverness,KOI,Orkney
+  Islands,LSI,Lerwick,LWK,Lerwick,NDY,Sanday,NRL,North Ronaldsay,PIK,Glasgow,PPW,Papa
+  Westray,PSV,Papa Stour Island,SOY,Stronsay,SYY,Stornoway,TRE,Balemartine,WIC,Wick,WRY
+  ,Westray]
+
+// 使用local处理后：
+g.V().has('region','GB-SCT').order().by('code').local(values('code','city').fold())
+[ABZ,Aberdeen]
+[BEB,Balivanich]
+[BRR,Eoligarry]
+[CAL,Campbeltown]
+[DND,Dundee]
+[EDI,Edinburgh]
+[EOI,Eday]
+[FIE,Fair Isle]
+[FOA,Foula]
+[GLA,Glasgow]
+[ILY,Port Ellen]
+[INV,Inverness]
+[KOI,Orkney Islands]
+...
+```
+
+### 3.10 基本的统计和数值操作
+
+// 基本统计操作
+```
+count
+Count how many of something exists.
+sum
+Sum (add up) a collection of values.
+max
+Find the maximum value in a collection of values.
+min
+Find the minimum value in a collection of values.
+mean
+Find the mean (average) value in a collection.
+```
+
+```
+// How many routes are there from Austin?
+g.V().has("airport","code","AUS").out().count()
+// Sum of values - total runways of all airports
+g.V().hasLabel('airport').values('runways').sum()
+```
+
+```
+// Statistical mean (average) value - average number of runways per airport
+g.V().hasLabel('airport').values('runways').mean()
+// Average number of routes to and from an airport
+g.V().hasLabel('airport').local(both('route').count()).mean()
+```
+
+
+```
+//maximum value - longest runway
+g.V().hasLabel('airport').values('longest').max()
+// What is the biggest number of outgoing routes any airport has?
+g.V().hasLabel('airport').local(out('route').count()).max()
+//minimum value - shortest runway
+g.V().hasLabel('airport').values('longest').min()
+```
+### 测试值和值范围
+
+Steps that test values or ranges of values：
+```
+eq
+Equal to
+neq
+Not equal to
+gt
+Greater than
+gte
+Greater than or equal to
+lt
+Less than
+lte
+Less than or equal to
+inside
+Inside a lower and upper bound, neither bound is included.
+outside
+Outside a lower and upper bound, neither bound is included.
+between
+Between two values inclusive/exclusive (upper bound is excluded)
+within
+Must match at least one of the values provided. Can be a range or a list
+without
+Must not match any of the values provided. Can be a range or a list
+```
+
+```
+// Airports with at least 5 runways
+g.V().has('runways',gte(5)).values('code','runways').fold()
+[ATL,5,BOS,6,DFW,7,IAH,5,ORD,8,DEN,6,DTW,6,YYZ,5,AMS,6,SNN,5,MKE,5,MDW,5,GIS,5,HLZ,5,NPE,5,NSN,5,PPQ,5,TRG,5,UFA,5,KRP,5]
+```
+```
+  // Airports with less than 3 runways
+  g.V().has('runways',lt(3)).values('code','runways').fold()
+  // How many airports have 3 runways?
+  g.V().has('runways',eq(3)).count()
+  // How many airports have anything but just 1 runway?
+  g.V().has('runways',neq(1)).count()
+```
+```
+  // Airports with greater than 3 but less than 6 runways.
+  g.V().has('runways',inside(3,6)).values('code','runways')
+  // Airports with less than  3 or more than 6 runways.
+  g.V().has('runways',outside(3,6)).values('code','runways')
+```
+```
+  // Airports with at least 3 but not more than 6 runways
+  g.V().has('runways',within(3..6)).values('code','runways').limit(15)
+  // Airports with 1,2 or 3 runways.
+  g.V().has('runways',within(1,2,3)).values('code','runways').limit(15)
+  // Airports with less than 3 or more than 6 runways.
+  g.V().has('runways',without(3..6)).values('code','runways').limit(15)
+```
+
+```
+// Airports with at least 5 runways but less than 8
+g.V().has('runways',between(5,8)).values('code','runways').fold()
+[ATL,5,BOS,6,DFW,7,IAH,5,DEN,6,DTW,6,YYZ,5,AMS,6,SNN,5,MKE,5,MDW,5,GIS,5,HLZ,5,NPE,5,NSN,5,PPQ,5,TRG,5,UFA,5,KRP,5]
+```
+
+下面用法都是得到同样结果：
+```
+  g.V().hasId(gt(0)).hasId(lte(46)).out().hasId(lte(46)).count()
+  g.V().hasId(within(1..46)).out().hasId(lte(46)).count()
+  g.V().hasId(within(1..46)).out().hasId(within(1L..46L)).count()
+  g.V().hasId(between(1,47)).out().hasId(lte(46)).count()
+  g.V().hasId(within(1..46)).out().hasId(between(1,47)).count()
+  g.V().hasId(inside(0,47)).out().hasId(lte(46)).count()
+```
+
+within和without的多种参数形式：
+```
+  // Range of values (inclusive, inclusive)
+  g.V().hasId(within(1..3))
+  // Explicit set of values
+  g.V().hasId(within(1,2,3))
+  // List of values
+  g.V().hasId(within([1,2,3]))
+```
+
+
+
+
+
 
 
 
