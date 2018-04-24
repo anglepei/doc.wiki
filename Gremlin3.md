@@ -671,16 +671,53 @@ BWI
 DFW
 MCO
 
+a=[3,6,8,15]
+g.V(a).values('code')
 
 ```
 
+### 3.8 使用标签
+
+```
+// What label does the LBB vertex have?
+g.V().has('code','LBB').label()
+// What airports are located in Australia?  Note that 'contains' is an
+// edge label and 'country' is a vertex label.
+g.V().hasLabel('country').has('code','AU').out('contains').values('code')
+// We could also write this query as follows
+g.V().has('country','code','AU').out().values('code')
+```
+在较大的图形部署中，索引技术（如Solr或ES）通常用于加速遍历图形，因此顶点标签通常不会被索引。
+目前建议在遍历图时使用可被索引的实际顶点属性，而不是依赖顶点标签。 在处理性能可能成为问题的大型图表时，这一点尤其重要。
 
 
+```
+  // You can explicitly reference a vertex label using the label() method
+  g.V().where(label().is(eq('airport'))).count()
+  // Or using the label key word
+  g.V().has(label,'airport').count()
+  // But you would perhaps use the  hasLabel() method in this case instead
+  g.V().hasLabel('airport').count()
+  // How many non airport vertices are there?
+  g.V().has(label,neq('airport')).count()
+  g.V().where(label().is(neq('airport'))).count()
+  // Again, it might be more natural to actually write this query like this:
+g.V().not(hasLabel('airport')).count()
+```
 
+### 3.9 使用local步骤来确保我们得到想要的结果
 
+调用mean步骤与将计数除以1基本相同。
+```
+ g.V().hasLabel('airport').out('route').count().mean()
+ 43400.0
+```
 
-
-
+```
+// Average number of outgoing routes from an airport.
+g.V().hasLabel('airport').local(out('route').count()).mean()
+12.863070539419088
+```
 
 
 
