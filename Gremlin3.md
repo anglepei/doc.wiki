@@ -522,6 +522,169 @@ g.V().has('region','GB-ENG').dedup().by('runways').values('code','runways').fold
 ```
 
 
+### 3.5 使用valueMap来探索顶点和边的属性
+
+valueMap返回顶点或边的属性键值对，基本上Java中称为HasMap。
+valueMap(true)多了个id和label返回。
+
+```
+// If you want the ID, label and a specific field like the region, you can do this
+g.V().has('code','AUS').valueMap(true,'region')
+[id:3,region:[US-TX],label:airport]
+```
+
+valueMap也可以结合select用：
+```
+// You can 'select' specific fields from a value map
+g.V().has('code','AUS').valueMap().select('code','icao','desc')
+[code:[AUS],icao:[KAUS],desc:[Austin Bergstrom International Airport]]
+```
+
+### 3.6 将查询结果分配给变量
+```
+// Store the properties for the AUS airport in the variable aus.
+aus=g.V().has('code','AUS').valueMap().next()
+
+// We can now refer to aus using key:value syntax
+println "The AUS airport is located in " + aus['city'][0]
+The AUS airport is located in Austin
+```
+
+```
+verts=g.V().hasLabel('airport').next(3)
+v[1]
+v[2]
+v[3]
+
+Java:
+verts.getClass()
+class java.util.ArrayList
+verts.get(1).getClass()
+class org.apache.tinkerpop.gremlin.tinkergraph.structure.TinkerVertex
+```
+
+可以在Gremlin控制里查看都定义了哪些变量：
+```
+:show variables
+```
+
+#### 3.6.1 介绍toList, toSet, bulkSet and fill
+
+```
+// Create a list of runway counts in Texas
+listr = g.V().has('airport','region','US-TX').values('runways').toList().join(',')
+2,7,5,3,4,3,3,3,3,4,2,3,2,3,2,2,3,2,1,3,2,3,4,3,4,2
+```
+```
+// Create a set of runway counts in Texas (no duplicates)
+setr = g.V().has('airport','region','US-TX').values('runways').toSet().join(',')
+1,2,3,4,5,7
+```
+
+```
+// Create a list of runway counts in Texas (no duplicates)
+g.V().has('airport','region','US-TX').values('runways').dedup().order().fold()
+[1,2,3,4,5,7]
+```
+```
+listr = g.V().has('airport','region','US-TX').values('runways').toList()
+listr[1] 7
+listr.size()
+26
+listr[1,3]
+7
+3
+```
+bulkSet和set之间的区别在于bulkSet是一个所谓的加权集合。 bulkSet存储每个值，但包括每种类型存在的数量。 我们来看几个例子。 首先我们可以检查bulkSet确实包含了所有的值。
+```
+setb= g.V().has('airport','region','US-TX').values('runways').toBulkSet().join(',')
+2,2,2,2,2,2,2,2,7,5,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,1
+
+setb= g.V().has('airport','region','US-TX').values('runways').toBulkSet()
+// How many unique values are in the set?
+setb.uniqueSize()
+6
+// How many total values are present?
+setb.size()
+26
+
+setb.asBulk()
+2=8
+7=1
+5=1
+3=11
+4=4
+1=1
+```
+
+fill步骤会把结果存到一个事先定义的变量中
+```
+a = []
+g.V().has('airport','region','US-TX').values('runways').fill(a)
+a.size() 26
+a[1,3] 
+7
+3
+```
+```
+s = [] as Set
+g.V().has('airport','region','US-TX').values('runways').fill(s)
+println s
+[2, 7, 5, 3, 4, 1]
+```
+### 3.7 使用IDS
+请注意，从GraphML或GraphSON文件加载图形时提供的ID在许多情况下可能不会成为后端图形存储库在构建图形时实际使用的ID。
+Tinkergraph将保留用户提供的ID，但大多数系统（如JanusGraph或IBM-Graph）都会生成它们自己的ID。 使用图遍历或使用TinkerPop API添加顶点和边时也是如此。
+
+```
+// What is the ID of the "DFW" vertex?
+g.V().has('code','DFW').id()
+8
+
+
+// Simple lookup by ID
+g.V().hasId(8).values('code')
+DFW
+
+// which is the same as this
+g.V().has(id,8).values('code')
+```
+
+```
+// vertices with an ID between 1 and 5 (note this is inclusive/exclusive)
+g.V().hasId(between(1,6))
+// Which is an alternate form of this
+g.V().has(id,between(1,6))
+// Find routes from the vertex with an ID of 6 to any vertex with an ID less than 46
+g.V().hasId(6).out().has(id,lt(46)).path().by('code')
+// Which is the same as
+g.V().hasId(6).out().hasId(lt(46)).path().by('code')
+```
+```
+// What is the code property for the vertex with an ID of 3?
+g.V(3).values('code')
+AUS
+// As above but for all of the specified vertex IDs
+g.V(3,6,8,15).values('code')
+AUS
+BWI
+DFW
+MCO
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
